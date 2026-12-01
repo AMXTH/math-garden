@@ -10,7 +10,7 @@ export const firebaseConfig = env.VITE_FIREBASE_API_KEY
     }
   : null;
 
-export const aiProxyUrl: string | null = (env.VITE_AI_PROXY_URL as string | undefined) || null;
+export const aiProxyUrl: string | null = ((env.VITE_AI_PROXY_URL as string | undefined) || '').trim() || null;
 
 export const syncConfigured = () => firebaseConfig !== null;
 /** The AI tutor needs both the proxy and sign-in (the proxy only serves the signed-in learner). */

@@ -18,18 +18,15 @@ Do them in order. Everything can be done from a browser; no software to install.
 
 ## 2. Tell GitHub how to deploy — about 5 minutes
 
-In your GitHub repo **AMXTH/math-garden → Settings → Secrets and variables → Actions → New repository secret**, add:
+The project's public web config (step 1.4) is already saved in `.env.production` (project `math-garden-772bc`).
+Only the deploy key is secret. In your GitHub repo **AMXTH/math-garden → Settings → Secrets and variables → Actions → New repository secret**, add:
 
 | Secret name | Value |
 |---|---|
-| `VITE_FIREBASE_API_KEY` | `apiKey` from step 1.4 |
-| `VITE_FIREBASE_AUTH_DOMAIN` | `authDomain` |
-| `VITE_FIREBASE_PROJECT_ID` | `projectId` |
-| `VITE_FIREBASE_APP_ID` | `appId` |
 | `FIREBASE_SERVICE_ACCOUNT` | the **entire contents** of the JSON file from step 1.5 |
 
 Then **Actions → Test & deploy → Run workflow**. When it goes green, your app lives at
-**`https://<projectId>.web.app`** — that address is its permanent home.
+**`https://math-garden-772bc.web.app`** — that address is its permanent home.
 
 ## 3. Install on your Galaxy
 
@@ -60,7 +57,7 @@ The key lives in a small Cloudflare Worker (free) so it never ships inside the a
    npx wrangler secret put ANTHROPIC_API_KEY
    npx wrangler deploy
    ```
-4. Copy the Worker URL it prints, add it as the GitHub secret `VITE_AI_PROXY_URL`, and re-run the **Test & deploy** workflow.
+4. Copy the Worker URL it prints. In GitHub → **Settings → Secrets and variables → Actions → Variables** tab, add a variable `VITE_AI_PROXY_URL` with that URL, and re-run the **Test & deploy** workflow.
 
 The Worker only answers requests carrying a valid sign-in token for **your** account, accepts only the app's two request types, and stops after `DAILY_LIMIT` requests per day.
 
