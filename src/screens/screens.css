@@ -1,0 +1,14 @@
+.course { display: flex; flex-direction: column; gap: 16px; }
+.course-hero { display: flex; gap: 14px; align-items: center; border-radius: var(--r-lg); padding: 18px; background: var(--card); box-shadow: var(--shadow); border-left: 10px solid var(--track); }
+.course-hero-text { flex: 1; }
+.course-hero .screen-title { font-size: 28px; margin: 4px 0 6px; }
+.soon-card { text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.warn-card { background: var(--butter); color: #141414; font-size: 15px; }
+.warn-card a { font-weight: 700; }
+.lesson-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.lesson-row { display: flex; gap: 14px; align-items: center; padding: 14px; background: var(--card); border-radius: var(--r-md); text-decoration: none; box-shadow: var(--shadow); }
+.lesson-row-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.lesson-dot { width: 40px; height: 40px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; background: var(--paper-2); }
+.lesson-row.done .lesson-dot { background: var(--ink); color: var(--paper); }
+.lesson-row.next .lesson-dot { background: var(--signal); color: #fff; }
+.lesson-row.started .lesson-dot { background: var(--cobalt); color: #fff; }
