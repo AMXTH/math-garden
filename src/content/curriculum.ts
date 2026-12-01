@@ -9,9 +9,9 @@ const track = (id: string, title: string, blurb: string, color: string, courses:
 /** The whole map. Courses without lessons are shown as "coming soon". Lesson ids are filled from the registry. */
 export const TRACKS: Track[] = [
   track('number', 'Foundations of Number', 'What numbers are and how they behave.', 'var(--butter)', [
-    { id: 'number-1', title: 'Place Value & Operations', blurb: 'Why 4738 means what it means, and what + − × ÷ really do.', prereqs: [] },
+    { id: 'number-1', title: 'Place Value & Operations', blurb: 'Why 4738 means what it means, and what + − × ÷ really do.', prereqs: [], lessonIds: ['n1-place-value', 'n1-multiplication-area', 'n1-division-sharing'] },
     { id: 'dr-intro', title: 'Meet the Digital Root', blurb: 'A tiny ritual hiding a big pattern: add the digits, and keep going.', prereqs: [], lessonIds: ['dr1-meet-the-digital-root', 'dr2-the-nine-trick', 'dr3-the-table', 'dr4-symmetry'] },
-    { id: 'number-2', title: 'Negative Numbers', blurb: 'Numbers below zero, and why minus times minus is plus.', prereqs: ['number-1'] },
+    { id: 'number-2', title: 'Negative Numbers', blurb: 'Numbers below zero, zero as balance, and why minus times minus is plus.', prereqs: ['number-1'], lessonIds: ['n2-below-zero', 'n2-zero-balance', 'n2-signs'] },
   ]),
   track('fractions', 'Fractions, Ratios & Percent', 'Parts of a whole — where it all starts to click.', 'var(--signal)', [
     { id: 'fractions-1', title: 'What a Fraction Is', blurb: 'Pieces, names for pieces, and comparing them.', prereqs: [], lessonIds: ['f1-what-is-a-fraction', 'f1-equal-shares', 'f1-number-line', 'f1-comparing', 'f1-bigger-than-one', 'f1-checkpoint'] },
@@ -19,12 +19,12 @@ export const TRACKS: Track[] = [
     { id: 'fractions-3', title: 'Decimals, Percent & Ratio', blurb: 'The same idea in three outfits, and the art of proportion.', prereqs: ['fractions-1'], lessonIds: ['f3-decimals', 'f3-percent', 'f3-ratios', 'f3-proportion', 'f3-checkpoint'] },
   ]),
   track('language', 'The Language of Math', 'Translating what you sense into how mathematicians write it.', 'var(--lilac)', [
-    { id: 'language-1', title: 'Reading Math', blurb: 'Letters that stand for numbers, and what = really promises.', prereqs: [], lessonIds: ['l1-letters', 'l1-expressions', 'l1-order', 'l1-equals'] },
+    { id: 'language-1', title: 'Reading Math', blurb: 'Letters that stand for numbers, and what = really promises.', prereqs: [], lessonIds: ['l1-symbols', 'l1-letters', 'l1-expressions', 'l1-order', 'l1-equals'] },
     { id: 'language-2', title: 'Functions & Notation', blurb: 'f(x), machines that turn inputs into outputs.', prereqs: ['language-1'] },
     { id: 'language-3', title: 'Sets, Sums & Symbols', blurb: '∈, Σ, ∀, ∃ — the alphabet of higher math.', prereqs: ['language-2'] },
   ]),
   track('powers', 'Exponents & Roots', 'Repeated multiplication and how to undo it.', 'var(--sage)', [
-    { id: 'powers-1', title: 'Powers', blurb: 'Squares, cubes and the rules of exponents.', prereqs: ['language-1'] },
+    { id: 'powers-1', title: 'Powers', blurb: 'Squares, cubes and the rules of exponents.', prereqs: ['language-1'], lessonIds: ['p1-repeated', 'p1-rules', 'p1-zero-negative'] },
     { id: 'powers-2', title: 'Roots & Irrational Numbers', blurb: '√2, and numbers that never end.', prereqs: ['powers-1'] },
     { id: 'powers-3', title: 'Scientific Notation', blurb: 'Writing the size of atoms and galaxies.', prereqs: ['powers-1', 'fractions-3'] },
   ]),

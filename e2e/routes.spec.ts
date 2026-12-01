@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 const ROUTES = ['/', '/map', '/growth', '/more', '/course/fractions-1', '/course/fractions-2', '/course/calc-2', '/lesson/f2-adding-different',
   '/lesson/dr4-symmetry', '/lesson/a1-two-step', '/placement', '/session/full', '/session/quick', '/dictionary', '/puzzles', '/puzzle/ebbinghaus',
-  '/settings', '/practice/solve-two-step'];
+  '/settings', '/practice/solve-two-step', '/notes', '/course/dr-kaprekar', '/lesson/kp2-center-nine', '/lesson/kp5-atlas', '/lesson/rf4-fibonacci-circle', '/lesson/n2-zero-balance', '/lesson/l1-symbols', '/lesson/p1-zero-negative'];
 
 for (const scheme of ['light', 'dark'] as const) {
   test(`every route renders without errors or sideways scroll (${scheme})`, async ({ browser }) => {
