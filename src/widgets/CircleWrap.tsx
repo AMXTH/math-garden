@@ -29,7 +29,7 @@ export function CircleWrap({ value, onChange, readOnly, lockN, lockK, maxN = 60,
       </svg>
       {!readOnly && (
         <div className="widget-controls">
-          {!lockN && <Stepper label="points" value={n} min={3} max={maxN} format={(v) => `${v} pts`} onChange={(v) => onChange({ ...value, n: v })} />}
+          {!lockN && <Stepper label="points" value={n} min={3} max={maxN} step={n > 20 ? 10 : 1} format={(v) => `${v} pts`} onChange={(v) => onChange({ ...value, n: v })} />}
           {!lockK && <Stepper label="multiplier" value={k} min={0} max={maxK} format={(v) => `× ${v}`} onChange={(v) => onChange({ ...value, k: v })} />}
         </div>
       )}
