@@ -12,13 +12,13 @@ test('FractionBar: tapping 3 of 4 segments', () => {
   const spy = vi.fn();
   render(<Harness config={{ type: 'fractionBar', props: { lockParts: true }, initial: { parts: 4, shaded: 0 } }} spy={spy} />);
   for (const i of [1, 2, 3]) fireEvent.click(screen.getByLabelText(`piece ${i} of 4`));
-  expect(spy).toHaveBeenLastCalledWith({ parts: 4, shaded: 3 });
+  expect(spy).toHaveBeenLastCalledWith(expect.objectContaining({ parts: 4, shaded: 3 }));
 });
 test('FractionBar: + increases parts', () => {
   const spy = vi.fn();
   render(<Harness config={{ type: 'fractionBar', initial: { parts: 2, shaded: 1 } }} spy={spy} />);
   fireEvent.click(screen.getByRole('button', { name: 'More pieces' }));
-  expect(spy).toHaveBeenLastCalledWith({ parts: 3, shaded: 1 });
+  expect(spy).toHaveBeenLastCalledWith(expect.objectContaining({ parts: 3, shaded: 1 }));
 });
 test('ModClock: doubling from 1 walks the 1-2-4-8-7-5 orbit', () => {
   const spy = vi.fn();
@@ -49,4 +49,24 @@ test('NumberLine: step controls place a point', () => {
 test('CircleWrap draws n chords', () => {
   const { container } = render(<Harness config={{ type: 'circleWrap', initial: { n: 9, k: 2 } }} spy={vi.fn()} />);
   expect(container.querySelectorAll('line.chord')).toHaveLength(9);
+});
+
+test('FractionCircle: each tap toggles only that slice', () => {
+  const spy = vi.fn();
+  render(<Harness config={{ type: 'fractionCircle', props: { lockParts: true }, initial: { parts: 5, shaded: 0 } }} spy={spy} />);
+  fireEvent.click(screen.getByLabelText('piece 3 of 5'));
+  fireEvent.click(screen.getByLabelText('piece 5 of 5'));
+  expect(spy).toHaveBeenLastCalledWith({ parts: 5, shaded: 2, on: [2, 4] });
+  expect(screen.getByLabelText('piece 1 of 5')).toHaveAttribute('aria-pressed', 'false');
+  expect(screen.getByLabelText('piece 5 of 5')).toHaveAttribute('aria-pressed', 'true');
+  fireEvent.click(screen.getByLabelText('piece 3 of 5'));
+  expect(spy).toHaveBeenLastCalledWith({ parts: 5, shaded: 1, on: [4] });
+});
+test('FractionBar: changing parts keeps lit pieces that still exist', () => {
+  const spy = vi.fn();
+  render(<Harness config={{ type: 'fractionBar', initial: { parts: 4, shaded: 0 } }} spy={spy} />);
+  fireEvent.click(screen.getByLabelText('piece 1 of 4'));
+  fireEvent.click(screen.getByLabelText('piece 4 of 4'));
+  fireEvent.click(screen.getByRole('button', { name: 'Fewer pieces' }));
+  expect(spy).toHaveBeenLastCalledWith({ parts: 3, shaded: 1, on: [0] });
 });
