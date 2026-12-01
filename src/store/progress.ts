@@ -2,6 +2,7 @@ import { createStore, useStore } from 'zustand';
 import type { PlacementAttempt } from '../content/types';
 import { isDue, schedule, type ReviewCard } from '../review/scheduler';
 import { createIdbAdapter, createMemoryAdapter, type StorageAdapter } from './db';
+import type { Note, NoteMsg } from '../notes/types';
 
 export type StepResult = { correct: boolean; attempts: number; hintsUsed: number };
 export type LessonProgress = { stepIndex: number; completed: boolean; completedAt?: string; correct: number; total: number };
@@ -16,11 +17,13 @@ export type ProgressData = {
   activity: Record<string, number>;
   puzzles: Record<string, boolean>;
   lastLessonId?: string;
+  /** Developer notes (feedback for future builds), keyed by id. */
+  notes: Record<string, Note>;
   /** True once personal seed data has been loaded into this install. */
   seeded?: boolean;
 };
 
-export const emptyData = (): ProgressData => ({ version: 1, lessons: {}, mastery: {}, reviews: {}, placements: [], dictionary: [], activity: {}, puzzles: {} });
+export const emptyData = (): ProgressData => ({ version: 1, lessons: {}, mastery: {}, reviews: {}, placements: [], dictionary: [], activity: {}, puzzles: {}, notes: {} });
 
 function validate(x: unknown): ProgressData {
   const d = x as ProgressData;
@@ -49,7 +52,15 @@ export type ProgressState = {
   replaceData: (d: ProgressData) => void;
   reset: () => void;
   applySeed: (attempts: PlacementAttempt[]) => void;
+  addNote: (n: Note) => void;
+  updateNote: (id: string, patch: Partial<Note>) => void;
+  appendNoteMsg: (id: string, m: NoteMsg) => void;
+  markFiled: (id: string, issue: number, filedAt: string) => void;
+  applyRemote: (updates: RemoteIssueUpdate[]) => void;
 };
+
+export type RemoteIssueUpdate = { issue: number; state: 'open' | 'closed'; builderComments: { id: string; text: string; at: string }[] };
+const nowIso = () => new Date().toISOString();
 
 export function createProgressStore(adapter: StorageAdapter) {
   let timer: ReturnType<typeof setTimeout> | null = null;
@@ -112,6 +123,23 @@ export function createProgressStore(adapter: StorageAdapter) {
       },
       replaceData: (d) => update(() => d),
       reset: () => update(() => ({ ...emptyData(), seeded: true })),
+      addNote: (n) => update((d) => ({ ...d, notes: { ...d.notes, [n.id]: n } })),
+      updateNote: (id, patch) => update((d) => (d.notes[id] ? { ...d, notes: { ...d.notes, [id]: { ...d.notes[id], ...patch, updatedAt: nowIso() } } } : d)),
+      appendNoteMsg: (id, m) => update((d) => (d.notes[id] ? { ...d, notes: { ...d.notes, [id]: { ...d.notes[id], thread: [...d.notes[id].thread, m], updatedAt: nowIso() } } } : d)),
+      markFiled: (id, issue, filedAt) => update((d) => (d.notes[id] ? { ...d, notes: { ...d.notes, [id]: { ...d.notes[id], issue, filedAt } } } : d)),
+      applyRemote: (updates) => update((d) => {
+        const notes = { ...d.notes };
+        for (const u of updates) {
+          const entry = Object.values(notes).find((n) => n.issue === u.issue);
+          if (!entry) continue;
+          const have = new Set(entry.thread.map((m) => m.id));
+          const added = u.builderComments.filter((c) => !have.has(`gh-${c.id}`)).map((c) => ({ id: `gh-${c.id}`, role: 'builder' as const, text: c.text, at: c.at }));
+          const status = u.state === 'closed' ? 'done' as const : entry.status;
+          if (!added.length && status === entry.status) continue;
+          notes[entry.id] = { ...entry, status, thread: [...entry.thread, ...added] };
+        }
+        return { ...d, notes };
+      }),
       applySeed: (attempts) => { if (get().data.seeded) return; update((d) => ({ ...d, seeded: true, placements: [...attempts.filter((a) => !d.placements.some((p) => p.id === a.id)), ...d.placements] })); },
     };
   });

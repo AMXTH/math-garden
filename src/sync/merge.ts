@@ -1,4 +1,5 @@
 import type { LessonProgress, ProgressData } from '../store/progress';
+import { mergeNote, type Note } from '../notes/types';
 
 const union = <T,>(a: T[], b: T[]) => [...new Set([...a, ...b])];
 function maxRecord(a: Record<string, number>, b: Record<string, number>) {
@@ -38,6 +39,8 @@ export function mergeProgress(local: ProgressData, remote: ProgressData): Progre
   placements.sort((x, y) => x.date.localeCompare(y.date) || x.id.localeCompare(y.id));
   const puzzles: Record<string, boolean> = { ...local.puzzles };
   for (const [k, v] of Object.entries(remote.puzzles ?? {})) if (v) puzzles[k] = true;
+  const notes: Record<string, Note> = {};
+  for (const id of union(Object.keys(local.notes ?? {}), Object.keys(remote.notes ?? {}))) notes[id] = mergeNote(local.notes?.[id], remote.notes?.[id]);
   return {
     ...remote,
     ...local,
@@ -49,6 +52,7 @@ export function mergeProgress(local: ProgressData, remote: ProgressData): Progre
     dictionary: union(local.dictionary, remote.dictionary),
     activity: maxRecord(local.activity, remote.activity),
     puzzles,
+    notes,
     seeded: local.seeded || remote.seeded,
     lastLessonId: local.lastLessonId ?? remote.lastLessonId,
   };
