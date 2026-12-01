@@ -1,0 +1,36 @@
+import katex from 'katex';
+import { Fragment, type ReactNode } from 'react';
+
+function inline(text: string, key: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  const re = /\$([^$]+)\$|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+  let last = 0, m: RegExpExecArray | null, i = 0;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    const k = `${key}-${i++}`;
+    if (m[1] !== undefined) {
+      const html = katex.renderToString(m[1], { throwOnError: false, output: 'html' });
+      out.push(<span key={k} className="math" dangerouslySetInnerHTML={{ __html: html }} />);
+    } else if (m[2] !== undefined) out.push(<strong key={k}>{inline(m[2], k)}</strong>);
+    else out.push(<em key={k}>{inline(m[3], k)}</em>);
+    last = re.lastIndex;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
+/** Renders markdown-lite: paragraphs (blank line), line breaks, **bold**, *em*, $katex$, "- " bullet lists. */
+export function MathText({ text, className }: { text: string; className?: string }) {
+  const paras = text.trim().split(/\n\s*\n/);
+  return (
+    <div className={`rich ${className ?? ''}`.trim()}>
+      {paras.map((p, pi) => {
+        const lines = p.split('\n');
+        if (lines.every((l) => /^\s*- /.test(l))) {
+          return <ul key={pi}>{lines.map((l, li) => <li key={li}>{inline(l.replace(/^\s*- /, ''), `${pi}-${li}`)}</li>)}</ul>;
+        }
+        return <p key={pi}>{lines.map((l, li) => <Fragment key={li}>{li > 0 && <br />}{inline(l, `${pi}-${li}`)}</Fragment>)}</p>;
+      })}
+    </div>
+  );
+}
