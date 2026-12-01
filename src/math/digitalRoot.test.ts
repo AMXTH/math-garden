@@ -32,3 +32,12 @@ test('kaprekar', () => {
   expect(kaprekarStep(6174, 4)).toBe(6174);
   expect(kaprekarStep(495, 3)).toBe(495);
 });
+
+test('Fibonacci digital roots on a 24-point circle: opposite points sum to 9 or 18', () => {
+  const f = fibonacciDR(24);
+  for (let i = 0; i < 12; i++) expect([9, 18]).toContain(f[i] + f[i + 12]);
+});
+test('reflected rows: row 9−a is row a reversed (columns 1–8)', () => {
+  const t = drTable();
+  for (let a = 1; a <= 8; a++) expect(t[8 - a].slice(0, 8)).toEqual([...t[a - 1].slice(0, 8)].reverse());
+});

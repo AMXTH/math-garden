@@ -1,8 +1,8 @@
 /** Small authoring helpers so lesson files read like scripts. */
 import { parseFraction, equals, frac } from '../math/fraction';
-import type { ArtId, ExplainStep, ExploreStep, Misconception, QuestionStep, Rich, StoryStep, TranslateStep, WidgetConfig } from './types';
+import type { ArtId, Claim, ExplainStep, ExploreStep, Misconception, QuestionStep, Rich, StoryStep, TranslateStep, WidgetConfig } from './types';
 
-type QOpts = { hints: Rich[]; explanation: Rich; conceptId: string; misconceptions?: Misconception[]; widget?: WidgetConfig; explanationWidget?: WidgetConfig; art?: ArtId; inputHint?: string };
+type QOpts = { hints: Rich[]; explanation: Rich; conceptId: string; misconceptions?: Misconception[]; widget?: WidgetConfig; explanationWidget?: WidgetConfig; art?: ArtId; inputHint?: string; claim?: Claim };
 
 export const choice = (id: string, prompt: Rich, options: [string, Rich][], correct: string, o: QOpts): QuestionStep =>
   ({ kind: 'question', id, prompt, input: 'choice', options: options.map(([oid, label]) => ({ id: oid, label })), answer: { kind: 'choice', correct }, ...o });
