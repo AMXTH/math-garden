@@ -5,14 +5,17 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 # Fill these in (see docs/SETUP.md). They are not secrets.
-FIREBASE_PROJECT_ID = "your-firebase-project-id"
+FIREBASE_PROJECT_ID = "math-garden-772bc"
 ALLOWED_UID = "your-firebase-user-uid"
-ALLOWED_ORIGIN = "https://your-firebase-project-id.web.app"
+ALLOWED_ORIGIN = "https://math-garden-772bc.web.app"
 DAILY_LIMIT = "100"
+GITHUB_REPO = "AMXTH/math-garden"
 
 # Create with: npx wrangler kv namespace create USAGE   (then paste the id below)
 [[kv_namespaces]]
 binding = "USAGE"
 id = "replace-with-kv-namespace-id"
 
-# The API key is a secret, never stored here:  npx wrangler secret put ANTHROPIC_API_KEY
+# Secrets are never stored here:
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put GITHUB_TOKEN   (fine-grained, Issues: read & write, math-garden repo only)

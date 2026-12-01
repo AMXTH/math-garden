@@ -9,5 +9,5 @@
     "skipLibCheck": true,
     "types": ["@cloudflare/workers-types"]
   },
-  "include": ["src/index.ts", "src/auth.ts", "../src/ai/prompts.ts"]
+  "include": ["src/index.ts", "src/auth.ts", "src/github.ts", "../src/ai/prompts.ts", "../src/ai/brief.ts"]
 }
