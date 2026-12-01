@@ -105,3 +105,13 @@
 .row.wrap { flex-wrap: wrap; }
 a.pill-btn { text-decoration: none; color: var(--ink); display: inline-block; }
 .practice-row { display: flex; flex-direction: column; gap: 8px; }
+
+/* Dark theme: keep hero cards readable */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .hero-card { background: color-mix(in srgb, var(--track) 30%, var(--card)); color: var(--ink); }
+  :root:not([data-theme='light']) .hero-card .eyebrow { color: var(--muted); }
+  :root:not([data-theme='light']) .hero-go { background: var(--ink); color: var(--paper); }
+}
+:root[data-theme='dark'] .hero-card { background: color-mix(in srgb, var(--track) 30%, var(--card)); color: var(--ink); }
+:root[data-theme='dark'] .hero-card .eyebrow { color: var(--muted); }
+:root[data-theme='dark'] .hero-go { background: var(--ink); color: var(--paper); }
