@@ -16,6 +16,8 @@ export type ProgressData = {
   activity: Record<string, number>;
   puzzles: Record<string, boolean>;
   lastLessonId?: string;
+  /** True once personal seed data has been loaded into this install. */
+  seeded?: boolean;
 };
 
 export const emptyData = (): ProgressData => ({ version: 1, lessons: {}, mastery: {}, reviews: {}, placements: [], dictionary: [], activity: {}, puzzles: {} });
@@ -46,6 +48,7 @@ export type ProgressState = {
   importJSON: (json: string) => void;
   replaceData: (d: ProgressData) => void;
   reset: () => void;
+  applySeed: (attempts: PlacementAttempt[]) => void;
 };
 
 export function createProgressStore(adapter: StorageAdapter) {
@@ -108,7 +111,8 @@ export function createProgressStore(adapter: StorageAdapter) {
         update(() => d);
       },
       replaceData: (d) => update(() => d),
-      reset: () => update(() => emptyData()),
+      reset: () => update(() => ({ ...emptyData(), seeded: true })),
+      applySeed: (attempts) => { if (get().data.seeded) return; update((d) => ({ ...d, seeded: true, placements: [...attempts.filter((a) => !d.placements.some((p) => p.id === a.id)), ...d.placements] })); },
     };
   });
   return store;
