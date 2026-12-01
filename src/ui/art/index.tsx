@@ -176,6 +176,20 @@ export const ART: Record<string, () => ReactNode> = {
     <circle cx={70} cy={80} r={10} fill={PAPER} {...S} />
     <path d="M100,80 H186 M160,80 v18 M176,80 v12" {...S} strokeWidth={8} />
   </>),
+  /** Müller-Lyer illusion: both shafts are exactly 120 units long. Top has outward fins, bottom inward arrowheads. */
+  'muller-lyer': () => svg(<>
+    <path d="M50,50 H170" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+    <path d="M50,50 l-22,-20 M50,50 l-22,20 M170,50 l22,-20 M170,50 l22,20" stroke={RED} strokeWidth={6} strokeLinecap="round" />
+    <path d="M50,115 H170" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+    <path d="M50,115 l22,-20 M50,115 l22,20 M170,115 l-22,-20 M170,115 l-22,20" stroke={BLUE} strokeWidth={6} strokeLinecap="round" />
+  </>),
+  /** Ebbinghaus illusion: both red circles have radius 14. */
+  ebbinghaus: () => svg(<>
+    <circle cx={60} cy={80} r={14} fill={RED} />
+    {Array.from({ length: 6 }, (_, i) => { const a = (i / 6) * Math.PI * 2; return <circle key={i} cx={60 + 44 * Math.cos(a)} cy={80 + 44 * Math.sin(a)} r={20} fill="#B8B2A7" />; })}
+    <circle cx={168} cy={80} r={14} fill={RED} />
+    {Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2; return <circle key={i} cx={168 + 24 * Math.cos(a)} cy={80 + 24 * Math.sin(a)} r={5} fill="#B8B2A7" />; })}
+  </>),
 };
 
 export const hasArt = (id: string) => id in ART;

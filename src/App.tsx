@@ -11,6 +11,9 @@ import Today from './screens/Today';
 import More from './screens/More';
 import Growth from './screens/Growth';
 import Placement from './screens/Placement';
+import SessionScreen from './screens/SessionScreen';
+import Dictionary from './screens/Dictionary';
+import Puzzles, { PuzzleScreen } from './screens/Puzzles';
 
 function Placeholder({ title }: { title: string }) {
   return <main className="screen"><h1 className="screen-title">{title}</h1></main>;
@@ -26,6 +29,10 @@ export function AppRoutes() {
         <Route path="/map" element={<MapScreen />} />
         <Route path="/growth" element={<Growth />} />
         <Route path="/placement" element={<Placement />} />
+        <Route path="/session/:size" element={<SessionScreen />} />
+        <Route path="/dictionary" element={<Dictionary />} />
+        <Route path="/puzzles" element={<Puzzles />} />
+        <Route path="/puzzle/:id" element={<PuzzleScreen />} />
         <Route path="/more" element={<More />} />
         <Route path="/lesson/:lessonId" element={<LessonScreen />} />
         <Route path="/course/:courseId" element={<CourseScreen />} />

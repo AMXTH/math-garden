@@ -14,8 +14,8 @@ type Phase = 'answering' | 'wrong' | 'correct' | 'revealed';
 
 const PRAISE = ['Nice.', 'Exactly.', 'Yes!', 'That’s it.', 'Spot on.', 'Got it.'];
 
-export function LessonPlayer({ lesson, startAt = 0, onStepComplete, onFinish, onExit, finishLabel = 'Finish' }: {
-  lesson: Lesson; startAt?: number; finishLabel?: string;
+export function LessonPlayer({ lesson, startAt = 0, onStepComplete, onFinish, onExit, finishLabel = 'Finish', badge, doneTitle, doneText }: {
+  lesson: Lesson; startAt?: number; finishLabel?: string; badge?: (idx: number, total: number) => string; doneTitle?: string; doneText?: string;
   onStepComplete: (stepId: string, result: StepResult, nextIndex: number) => void;
   onFinish: () => void; onExit: () => void;
 }) {
@@ -49,9 +49,9 @@ export function LessonPlayer({ lesson, startAt = 0, onStepComplete, onFinish, on
     return (
       <div className="lesson done">
         <div className="done-burst" aria-hidden="true"><span /><span /><span /></div>
-        <p className="eyebrow">Lesson complete</p>
+        <p className="eyebrow">{doneTitle ?? 'Lesson complete'}</p>
         <h1 className="display done-title">{lesson.title}</h1>
-        <p className="muted">Every step you just took is now part of your garden.</p>
+        <p className="muted">{doneText ?? 'Every step you just took is now part of your garden.'}</p>
         <Button variant="signal" block onClick={onFinish}>{finishLabel}</Button>
       </div>
     );
@@ -77,6 +77,7 @@ export function LessonPlayer({ lesson, startAt = 0, onStepComplete, onFinish, on
       <header className="lesson-top">
         <button type="button" className="icon-btn" aria-label="Close lesson" onClick={onExit}>×</button>
         <ProgressBar value={idx / lesson.steps.length} label="Lesson progress" />
+        {badge && <span className="small muted num">{badge(idx, lesson.steps.length)}</span>}
       </header>
 
       <main className="lesson-body" key={step.id}>

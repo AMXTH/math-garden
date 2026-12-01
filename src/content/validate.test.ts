@@ -68,3 +68,18 @@ test('every referenced illustration exists', () => {
   }
   for (const id of ids) expect(hasArt(id), `art ${id}`).toBe(true);
 });
+
+import { PUZZLES } from './puzzles';
+test('puzzles are complete and self-consistent', () => {
+  for (const pz of PUZZLES) {
+    expect(hasArt(pz.art), pz.art).toBe(true);
+    for (const s of pz.lesson.steps) {
+      if (s.kind !== 'question') continue;
+      if (s.art) expect(hasArt(s.art)).toBe(true);
+      const a = s.answer;
+      if (a.kind === 'number') expect(checkAnswer(s, String(a.value)).correct, pz.id).toBe(true);
+      if (a.kind === 'choice') expect(s.options!.map((o) => o.id)).toContain(a.correct);
+      expect(s.hints.length).toBeGreaterThan(0);
+    }
+  }
+});

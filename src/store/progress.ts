@@ -42,7 +42,7 @@ export type ProgressState = {
   setMastery: (courseId: string, value: number) => void;
   addPlacement: (a: PlacementAttempt) => void;
   learnTerm: (termId: string) => void;
-  solvePuzzle: (id: string) => void;
+  solvePuzzle: (id: string, today?: string) => void;
   dueReviews: (today: string) => ReviewCard[];
   exportJSON: () => string;
   importJSON: (json: string) => void;
@@ -101,7 +101,7 @@ export function createProgressStore(adapter: StorageAdapter) {
       setMastery: (courseId, value) => update((d) => ({ ...d, mastery: { ...d.mastery, [courseId]: Math.max(0, Math.min(1, value)) } })),
       addPlacement: (a) => update((d) => ({ ...d, placements: [...d.placements.filter((p) => p.id !== a.id), a] })),
       learnTerm: (termId) => update((d) => (d.dictionary.includes(termId) ? d : { ...d, dictionary: [...d.dictionary, termId] })),
-      solvePuzzle: (id) => update((d) => ({ ...d, puzzles: { ...d.puzzles, [id]: true } })),
+      solvePuzzle: (id, today) => update((d) => ({ ...d, puzzles: { ...d.puzzles, [id]: true }, activity: today ? bump(d, today) : d.activity })),
       dueReviews: (today) => Object.values(get().data.reviews).filter((c) => isDue(c, today)).sort((a, b) => a.due.localeCompare(b.due)),
       exportJSON: () => JSON.stringify({ ...get().data, exportedAt: new Date().toISOString() }, null, 2),
       importJSON: (json) => {
