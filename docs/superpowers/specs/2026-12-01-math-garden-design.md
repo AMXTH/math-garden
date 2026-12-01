@@ -49,7 +49,7 @@ Start point: fractions, with the notation/"translation" layer from day one. The 
 - Hybrid content: hand-written core + AI-generated extra practice + AI hint tutor.
 
 **Non-goals (for now)**
-- Multiple users, social features, leagues, teachers/classrooms.
+- Multiple users, social features, leagues, teachers/classrooms. Nothing should be hard-wired to a single learner, though; the app may one day be opened to others. In particular, personal data such as the warm-up results is seed data, kept apart from the content.
 - Play Store publication (possible later via a wrapper).
 - iOS-specific work.
 - Numerological or interpretive content.
@@ -96,7 +96,18 @@ Based on Brilliant's public description of its method, plus learning research:
 
 ### 5.2 Curriculum map (full scope; depth is delivered over multiple build sessions)
 
-1. **Foundations of number:** place value, operations as models, order of operations, negative numbers.
+1. **Foundations of number:** place value, operations as models, order of operations, negative numbers, plus a short **Meet the Digital Root** course:
+   - The concept, in plain language: add the digits, repeat until one digit remains. No "mod 9" jargon yet.
+   - The digital-root multiplication table: a 9×9 grid built interactively, cell by cell.
+   - The symmetries it holds, shown visually:
+     - rows n and 9−n mirror each other and sum to 9
+     - the 9 row and column are constant
+     - the 3-6-9 band and the 1-2-4-8-7-5 cycle
+     - the grid's mirror symmetry along its diagonals
+     - the same table colored as a pattern. This is the traditional "Vedic square"; it is named as such, but no Vedic teaching is included.
+   - It ends with "there's a deeper reason; we'll come back to it" and a link to track 11.
+
+   Rationale (learner's): digital roots are fundamental and too often overlooked. An early, gentle introduction matters especially if the app is ever opened to other learners.
 2. **Fractions, ratios and proportions** *(start here)*: what a fraction is, equivalence, comparing, adding with unlike denominators, multiplying, dividing, mixed numbers, decimals, percent, ratios, proportional reasoning.
 3. **The language of math** (threaded through everything, plus its own short course): variables, expressions, equations, `=` as balance, functions as machines, set notation, Σ notation, ∀/∃, what a proof is.
 4. **Exponents and roots:** powers, rules of exponents, square and cube roots, scientific notation, irrational numbers.
@@ -106,7 +117,19 @@ Based on Brilliant's public description of its method, plus learning research:
 8. **Geometry:** shapes, angles, area, volume, similarity, Pythagoras, circles and π, coordinate geometry, proofs.
 9. **Trigonometry:** the unit circle (circles feature heavily in the visual language), sine and cosine as motion, identities, waves.
 10. **Calculus** *(flagship)*: limits as zooming, derivatives as rate and slope, integrals as accumulation, the Fundamental Theorem, applications to motion (a bridge to physics), series.
-11. **Digital roots and modular arithmetic:** digital roots, casting out nines, why `dr(n) ≡ n (mod 9)`, mod-n clocks, multiplication tables mod 9 (incl. the 3-6-9 and 1-2-4-8-7-5 cycles as *orbits*), divisibility rules, Fermat's little theorem, groups (Z/9Z, units mod 9, cyclic groups), modular arithmetic in other bases.
+11. **Digital roots and modular arithmetic** (the return, now rigorous):
+    - casting out nines; why `dr(n) ≡ n (mod 9)`
+    - mod-n clocks; multiplication tables mod 9, with the 3-6-9 and 1-2-4-8-7-5 cycles as *orbits*
+    - **wrapping sequences evenly around circles**: multiplication circles, and star polygons from k·i mod n
+    - **digital roots of Fibonacci**, including the 24-step repeat (Pisano period mod 9)
+    - powers and squares mod 9
+    - **Kaprekar's constants**: 6174 and 495, and the digital-root behavior of the routine
+    - divisibility rules
+    - Fermat's little theorem
+    - groups: Z/9Z, units mod 9, cyclic groups
+    - modular arithmetic in other bases (the "digital root" for base b is mod b−1)
+
+    This track explores patterns freely but proves each one.
 12. **Number theory:** primes, GCD and LCM, Euclid's algorithm, the Fundamental Theorem of Arithmetic, congruences, Euler's totient.
 13. **Logic and proof:** propositions, implication, induction, contradiction.
 14. **Beyond (later):** linear algebra, probability and statistics, differential equations, math for physics (vectors, calculus in motion).
@@ -225,6 +248,7 @@ The builder goes as far as possible, in this priority order:
 3. Core widgets: fraction bars/circles, number line, area grid, balance scale, mod clock, function machine.
 4. Placement test (adaptive) and growth map, seeded with the warm-up results.
 5. Content, deep and polished:
+   - "Meet the Digital Root" intro course (full)
    - Fractions track (full)
    - Language-of-math course (first lessons)
    - Digital-roots track (through mod-9 arithmetic and orbits)
