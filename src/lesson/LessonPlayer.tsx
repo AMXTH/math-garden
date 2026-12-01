@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Lesson, QuestionStep } from '../content/types';
 import { checkAnswer } from '../content/check';
 import { initialValue } from '../widgets';
@@ -8,6 +8,9 @@ import { MathText } from './MathText';
 import { QuestionBody, LocalWidget } from './steps/QuestionBody';
 import { ExplainBody, ExploreBody, StoryBody, TranslateBody } from './steps/Static';
 import './lesson.css';
+import { NoteButton } from '../notes/NoteButton';
+import { setNoteLocation, usePrefs } from '../notes/location';
+import { useProgress } from '../store/progress';
 
 export type StepResult = { correct: boolean; attempts: number; hintsUsed: number };
 type Phase = 'answering' | 'wrong' | 'correct' | 'revealed';
@@ -37,6 +40,16 @@ export function LessonPlayer({ lesson, startAt = 0, onStepComplete, onFinish, on
   const grading = useRef(false);
   /** Bumped on every step change and request, so late tutor replies for an old step are dropped. */
   const tutorTicket = useRef(0);
+  const { showMargin } = usePrefs();
+  const marginNotes = useProgress((s) => s.data.notes);
+  useEffect(() => {
+    const st = lesson.steps[idx];
+    setNoteLocation(
+      { route: lesson.courseId === 'puzzles' ? `/puzzle/${lesson.id.replace(/^puzzle-/, '')}` : lesson.courseId === 'practice' || lesson.courseId === 'review' ? window.location.pathname : `/lesson/${lesson.id}`,
+        label: `${lesson.title} · ${st ? `step ${idx + 1}` : 'end'}`, lessonId: lesson.id, stepId: st?.id },
+      st ? JSON.stringify(st) : undefined,
+    );
+  }, [lesson, idx]);
   const praise = useMemo(() => PRAISE[(idx * 7 + lesson.id.length) % PRAISE.length], [idx, lesson.id]);
 
   const reset = (i: number) => {
@@ -107,6 +120,7 @@ export function LessonPlayer({ lesson, startAt = 0, onStepComplete, onFinish, on
         <button type="button" className="icon-btn" aria-label="Close lesson" onClick={onExit}>×</button>
         <ProgressBar value={idx / lesson.steps.length} label="Lesson progress" />
         {badge && <span className="small muted num">{badge(idx, lesson.steps.length)}</span>}
+        <NoteButton inline />
       </header>
 
       <main className="lesson-body" key={step.id}>
@@ -116,6 +130,12 @@ export function LessonPlayer({ lesson, startAt = 0, onStepComplete, onFinish, on
         {step.kind === 'translate' && <TranslateBody step={step} />}
         {step.kind === 'story' && <StoryBody step={step} />}
 
+        {showMargin && Object.values(marginNotes).filter((n) => n.margin && n.where.lessonId === lesson.id && n.where.stepId === step.id).map((n) => (
+          <aside key={n.id} className="margin-note" aria-label="Author's margin">
+            <span className="eyebrow">Author’s margin{n.personal ? ' · personal' : ''}</span>
+            <MathText text={n.agreed ?? n.text} />
+          </aside>
+        ))}
         {q && hints > 0 && (
           <div className="hints" aria-live="polite">
             {q.hints.slice(0, hints).map((h, i) => (

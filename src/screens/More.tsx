@@ -6,6 +6,7 @@ const ITEMS = [
   { to: '/dictionary', art: 'book', title: 'Dictionary', sub: 'Every translation card you’ve collected.' },
   { to: '/puzzles', art: 'puzzle', title: 'Puzzle corner', sub: 'Riddles, tricks and illusions.' },
   { to: '/placement', art: 'rings', title: 'Placement check', sub: 'Find your level — retake to see your growth.' },
+  { to: '/notes', art: 'book', title: 'Notes', sub: 'Your ideas and fixes for the next build — and discussions with Claude.' },
   { to: '/settings', art: 'gears', title: 'Settings & backup', sub: 'Theme, sync, AI tutor, export your progress.' },
 ];
 

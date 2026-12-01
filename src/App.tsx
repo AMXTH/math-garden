@@ -16,6 +16,8 @@ import Dictionary from './screens/Dictionary';
 import Puzzles, { PuzzleScreen } from './screens/Puzzles';
 import Settings from './screens/Settings';
 import Practice from './screens/Practice';
+import NotesInbox from './notes/NotesInbox';
+import { NoteButton, RouteNoteTracker } from './notes/NoteButton';
 
 function Placeholder({ title }: { title: string }) {
   return <main className="screen"><h1 className="screen-title">{title}</h1></main>;
@@ -37,6 +39,7 @@ export function AppRoutes() {
         <Route path="/puzzle/:id" element={<PuzzleScreen />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/practice/:templateId" element={<Practice />} />
+        <Route path="/notes" element={<NotesInbox />} />
         <Route path="/more" element={<More />} />
         <Route path="/lesson/:lessonId" element={<LessonScreen />} />
         <Route path="/course/:courseId" element={<CourseScreen />} />
@@ -44,7 +47,9 @@ export function AppRoutes() {
         <Route path="/dev/widgets" element={<Suspense fallback={null}><WidgetGallery /></Suspense>} />
         <Route path="*" element={<Placeholder title="Not found" />} />
       </Routes>
+      <RouteNoteTracker />
       {!immersive && <TabBar />}
+      {!immersive && <NoteButton />}
     </div>
   );
 }

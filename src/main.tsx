@@ -7,6 +7,7 @@ import { AppRoutes } from './App';
 import { progressStore } from './store/progress';
 import { SEED_ATTEMPTS } from './seed';
 import { startSync } from './sync/firebase';
+import { startNotesSync } from './notes/client';
 import { applyTheme, loadTheme } from './screens/Settings';
 
 applyTheme(loadTheme());
@@ -24,6 +25,6 @@ async function boot() {
       </BrowserRouter>
     </StrictMode>,
   );
-  void startSync();
+  void startSync().then(() => startNotesSync());
 }
 void boot();

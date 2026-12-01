@@ -1,9 +1,11 @@
+import '../notes/notes.css';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { progressStore, useProgress } from '../store/progress';
 import { aiConfigured, syncConfigured } from '../config';
 import { getSyncState, onSyncState, signIn, signOut, type SyncState } from '../sync/firebase';
 import { Button } from '../ui/components/Button';
+import { setPref, usePrefs } from '../notes/location';
 import './screens.css';
 
 type Theme = 'system' | 'light' | 'dark';
@@ -20,6 +22,7 @@ export default function Settings() {
   const [sync, setSync] = useState<SyncState>(getSyncState);
   const [msg, setMsg] = useState<string | null>(null);
   const persistence = useProgress((s) => s.persistence);
+  const prefs = usePrefs();
   const fileRef = useRef<HTMLInputElement>(null);
   useEffect(() => { const off = onSyncState(setSync); return () => { off(); }; }, []);
 
@@ -90,6 +93,12 @@ export default function Settings() {
       <section className="card stack">
         <h2 className="section-title">AI tutor</h2>
         <p className="small muted">{aiConfigured() ? 'Ready. After a wrong answer, tap “Picture”, “Story” or “Plain words” to hear it explained differently. Needs sign-in and a connection.' : 'Not set up yet. Lessons, hints and practice all work without it. See docs/SETUP.md.'}</p>
+      </section>
+
+      <section className="card stack">
+        <h2 className="section-title">Developer tools</h2>
+        <label className="toggle"><input type="checkbox" checked={prefs.showPencil} onChange={(e) => setPref('showPencil', e.target.checked)} /> Show the note pencil on every screen</label>
+        <label className="toggle"><input type="checkbox" checked={prefs.showMargin} onChange={(e) => setPref('showMargin', e.target.checked)} /> Show my author’s margin in lessons</label>
       </section>
 
       <section className="card stack">
