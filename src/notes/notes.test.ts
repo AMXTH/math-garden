@@ -58,3 +58,12 @@ test('old backups without notes still import', async () => {
   s.getState().importJSON(JSON.stringify(old));
   expect(s.getState().data.notes).toEqual({});
 });
+
+test('applyRemote with nothing new leaves notes untouched (no sync loop)', async () => {
+  const s = createProgressStore(createMemoryAdapter());
+  await s.getState().hydrate();
+  s.getState().addNote(base({ issue: 7 }));
+  const before = s.getState().data.notes;
+  s.getState().applyRemote([{ issue: 7, state: 'open', builderComments: [] }]);
+  expect(s.getState().data.notes).toBe(before);
+});

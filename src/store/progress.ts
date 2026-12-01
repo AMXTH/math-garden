@@ -70,7 +70,7 @@ export function createProgressStore(adapter: StorageAdapter) {
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => { timer = null; void get().flush(); }, 300);
     };
-    const update = (fn: (d: ProgressData) => ProgressData) => { set({ data: fn(get().data) }); persist(); };
+    const update = (fn: (d: ProgressData) => ProgressData) => { const prev = get().data; const next = fn(prev); if (next === prev) return; set({ data: next }); persist(); };
     const bump = (d: ProgressData, today: string, n = 1) => ({ ...d.activity, [today]: (d.activity[today] ?? 0) + n });
     return {
       data: emptyData(),
@@ -128,6 +128,7 @@ export function createProgressStore(adapter: StorageAdapter) {
       appendNoteMsg: (id, m) => update((d) => (d.notes[id] ? { ...d, notes: { ...d.notes, [id]: { ...d.notes[id], thread: [...d.notes[id].thread, m], updatedAt: nowIso() } } } : d)),
       markFiled: (id, issue, filedAt) => update((d) => (d.notes[id] ? { ...d, notes: { ...d.notes, [id]: { ...d.notes[id], issue, filedAt } } } : d)),
       applyRemote: (updates) => update((d) => {
+        let changed = false;
         const notes = { ...d.notes };
         for (const u of updates) {
           const entry = Object.values(notes).find((n) => n.issue === u.issue);
@@ -137,8 +138,9 @@ export function createProgressStore(adapter: StorageAdapter) {
           const status = u.state === 'closed' ? 'done' as const : entry.status;
           if (!added.length && status === entry.status) continue;
           notes[entry.id] = { ...entry, status, thread: [...entry.thread, ...added] };
+          changed = true;
         }
-        return { ...d, notes };
+        return changed ? { ...d, notes } : d;
       }),
       applySeed: (attempts) => { if (get().data.seeded) return; update((d) => ({ ...d, seeded: true, placements: [...attempts.filter((a) => !d.placements.some((p) => p.id === a.id)), ...d.placements] })); },
     };
