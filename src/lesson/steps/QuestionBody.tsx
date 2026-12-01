@@ -4,11 +4,13 @@ import { initialValue, renderWidget } from '../../widgets';
 import { MathText } from '../MathText';
 import { Keypad } from '../Keypad';
 import { Art } from '../../ui/art';
+import { ClaimBadge } from '../ClaimBadge';
 
 export function QuestionBody({ step, response, setResponse, locked }: { step: QuestionStep; response: unknown; setResponse: (v: unknown) => void; locked: boolean }) {
   return (
     <div className="stack">
       <Art id={step.art} />
+      <ClaimBadge claim={step.claim} />
       <MathText text={step.prompt} className="prompt" />
       {step.widget && step.input === 'widget' && renderWidget(step.widget, response, (v) => { if (!locked) setResponse(v); }, locked)}
       {step.widget && step.input !== 'widget' && <LocalWidget key={step.id} config={step.widget} />}

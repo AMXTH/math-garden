@@ -86,3 +86,8 @@
 .pill-btn { appearance: none; border: 1.5px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; cursor: pointer; color: var(--ink); }
 .pill-btn:disabled { opacity: .5; }
 .math-display { margin: 6px 0 12px; overflow-x: auto; overflow-y: hidden; } .math-display .katex-display { margin: 0; text-align: left; } .math-display .katex { font-size: 1.5em; }
+.claim { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.claim::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.claim-proven { background: var(--good-soft); color: var(--good); }
+.claim-pattern { background: var(--cobalt-soft); color: var(--cobalt); }
+.claim-open { background: color-mix(in srgb, var(--lilac) 40%, var(--card)); color: #6a4fa0; }

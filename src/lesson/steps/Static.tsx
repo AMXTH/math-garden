@@ -3,6 +3,7 @@ import type { ExplainStep, ExploreStep, StoryStep, TranslateStep } from '../../c
 import { initialValue, renderWidget } from '../../widgets';
 import { MathText } from '../MathText';
 import { Art } from '../../ui/art';
+import { ClaimBadge } from '../ClaimBadge';
 
 export function ExploreBody({ step }: { step: ExploreStep }) {
   const [v, setV] = useState(() => initialValue(step.widget));
@@ -20,6 +21,7 @@ export function ExplainBody({ step }: { step: ExplainStep }) {
   return (
     <div className="explain-card">
       <Art id={step.art} className="art-hero" />
+      <ClaimBadge claim={step.claim} />
       <h2 className="display card-title">{step.title}</h2>
       <MathText text={step.body} />
       {step.widget && renderWidget(step.widget, v, setV)}
@@ -52,6 +54,7 @@ export function StoryBody({ step }: { step: StoryStep }) {
   return (
     <div className="story">
       <Art id={step.art} className="art-hero" />
+      <ClaimBadge claim={step.claim} />
       {step.title && <h2 className="display card-title">{step.title}</h2>}
       <MathText text={step.body} />
     </div>

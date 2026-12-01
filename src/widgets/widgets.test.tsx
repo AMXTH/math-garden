@@ -70,3 +70,20 @@ test('FractionBar: changing parts keeps lit pieces that still exist', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Fewer pieces' }));
   expect(spy).toHaveBeenLastCalledWith({ parts: 3, shaded: 1, on: [0] });
 });
+
+test('KaprekarExplorer runs 352 to rest at 495', () => {
+  render(<Harness config={{ type: 'kaprekar', initial: { width: 3, start: '352', shown: 1 } }} spy={vi.fn()} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Run to the end' }));
+  expect(screen.getByText(/Rests at 495/)).toBeInTheDocument();
+});
+test('KaprekarExplorer: repdigit collapses to zero', () => {
+  render(<Harness config={{ type: 'kaprekar', initial: { width: 3, start: '777', shown: 1 } }} spy={vi.fn()} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Run to the end' }));
+  expect(screen.getByText(/collapses to 0/)).toBeInTheDocument();
+});
+test('RingSequence reveals values one at a time', () => {
+  render(<Harness config={{ type: 'ringSequence', props: { values: [1, 1, 2, 3] } }} spy={vi.fn()} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+  expect(screen.getAllByText('1')).toHaveLength(2);
+});

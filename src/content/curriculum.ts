@@ -70,6 +70,8 @@ export const TRACKS: Track[] = [
   track('dr', 'Digital Roots & Modular Arithmetic', 'The return of the digital root — now with the reasons why.', 'var(--ink)', [
     { id: 'dr-mod', title: 'Clock Arithmetic', blurb: 'Casting out nines, remainders and the mod-9 clock.', prereqs: ['dr-intro', 'language-1'], lessonIds: ['dm1-casting-out-nines', 'dm2-clocks', 'dm3-why-it-works', 'dm4-orbits'] },
     { id: 'dr-patterns', title: 'Patterns & Proofs', blurb: 'Circles, Fibonacci and Kaprekar — explored, then proved.', prereqs: ['dr-mod'], lessonIds: ['dp1-circles', 'dp2-fibonacci', 'dp3-kaprekar'] },
+    { id: 'dr-reflections', title: 'Reflections', blurb: 'Mirror pairs, other bases, halving, primes and Fibonacci on a circle.', prereqs: ['dr-mod'], lessonIds: ['rf1-reflected-table', 'rf2-other-bases', 'rf3-halving-primes', 'rf4-fibonacci-circle'] },
+    { id: 'dr-kaprekar', title: 'Kaprekar’s Attractors', blurb: 'Resting points and loops: the center nine, 6174, and the attractor atlas.', prereqs: ['dr-patterns'], lessonIds: ['kp1-every-width-loops', 'kp2-center-nine', 'kp3-four-digits', 'kp4-always-nine', 'kp5-atlas'] },
     { id: 'dr-groups', title: 'Groups', blurb: 'The structure behind the patterns: Z/9Z and cyclic groups.', prereqs: ['dr-patterns', 'logic-1'] },
     { id: 'dr-bases', title: 'Other Bases', blurb: 'In base b, the digital root lives mod b − 1.', prereqs: ['dr-mod', 'powers-1'] },
   ]),

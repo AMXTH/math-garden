@@ -3,7 +3,9 @@ export type Rich = string;
 
 export type WidgetType =
   | 'fractionBar' | 'fractionCircle' | 'numberLine' | 'areaGrid' | 'balance'
-  | 'modClock' | 'drTable' | 'functionMachine' | 'circleWrap' | 'digitChain';
+  | 'modClock' | 'drTable' | 'functionMachine' | 'circleWrap' | 'digitChain' | 'kaprekar' | 'kaprekarAtlas' | 'ringSequence';
+/** Level of a claim: proven fact, observed pattern (no proof), or open question. */
+export type Claim = 'proven' | 'pattern' | 'open';
 export type WidgetConfig = { type: WidgetType; props?: Record<string, unknown>; initial?: unknown };
 
 export type AnswerSpec =
@@ -23,13 +25,13 @@ export type QuestionStep = {
   input: 'choice' | 'number' | 'fraction' | 'widget' | 'order';
   options?: { id: string; label: Rich }[];
   answer: AnswerSpec; hints: Rich[]; misconceptions?: Misconception[];
-  explanation: Rich; explanationWidget?: WidgetConfig; conceptId: string; art?: ArtId;
+  explanation: Rich; explanationWidget?: WidgetConfig; conceptId: string; art?: ArtId; claim?: Claim;
   /** Shown under the input, e.g. "Type a fraction like 3/4". */
   inputHint?: string;
 };
-export type ExplainStep = { kind: 'explain'; id: string; title: string; body: Rich; art?: ArtId; widget?: WidgetConfig };
+export type ExplainStep = { kind: 'explain'; id: string; title: string; body: Rich; art?: ArtId; widget?: WidgetConfig; claim?: Claim };
 export type TranslateStep = { kind: 'translate'; id: string; termId: string; term: string; intuition: Rich; formal: Rich; example?: Rich };
-export type StoryStep = { kind: 'story'; id: string; title?: string; body: Rich; art?: ArtId };
+export type StoryStep = { kind: 'story'; id: string; title?: string; body: Rich; art?: ArtId; claim?: Claim };
 export type Step = ExploreStep | QuestionStep | ExplainStep | TranslateStep | StoryStep;
 
 export type Lesson = { id: string; courseId: string; title: string; blurb: string; minutes?: number; art?: ArtId; steps: Step[] };

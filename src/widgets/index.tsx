@@ -11,6 +11,9 @@ import { DRTable, emptyReveal } from './DRTable';
 import { FunctionMachine } from './FunctionMachine';
 import { CircleWrap } from './CircleWrap';
 import { DigitChain } from './DigitChain';
+import { KaprekarExplorer } from './KaprekarExplorer';
+import { KaprekarAtlas } from './KaprekarAtlas';
+import { RingSequence } from './RingSequence';
 
 /** Default starting value for a widget, unless the config supplies `initial`. */
 export function initialValue(config: WidgetConfig): unknown {
@@ -26,6 +29,9 @@ export function initialValue(config: WidgetConfig): unknown {
     case 'functionMachine': return { input: 1, history: [] };
     case 'circleWrap': return { n: 10, k: 2 };
     case 'digitChain': return { n: 4738, shown: 1 };
+    case 'kaprekar': return { width: 3, start: '352', shown: 1 };
+    case 'kaprekarAtlas': return null;
+    case 'ringSequence': return { revealed: 0 };
   }
 }
 
@@ -43,7 +49,10 @@ export function renderWidget(config: WidgetConfig, value: unknown, onChange: (v:
     case 'functionMachine': return <FunctionMachine rule={(x: number) => x} {...p} {...common} />;
     case 'circleWrap': return <CircleWrap {...p} {...common} />;
     case 'digitChain': return <DigitChain {...p} {...common} />;
+    case 'kaprekar': return <KaprekarExplorer {...p} {...common} />;
+    case 'kaprekarAtlas': return <KaprekarAtlas {...common} />;
+    case 'ringSequence': return <RingSequence values={[]} {...p} {...common} />;
   }
 }
 
-export const WIDGET_TYPES = ['fractionBar', 'fractionCircle', 'numberLine', 'areaGrid', 'balance', 'modClock', 'drTable', 'functionMachine', 'circleWrap', 'digitChain'] as const;
+export const WIDGET_TYPES = ['fractionBar', 'fractionCircle', 'numberLine', 'areaGrid', 'balance', 'modClock', 'drTable', 'functionMachine', 'circleWrap', 'digitChain', 'kaprekar', 'kaprekarAtlas', 'ringSequence'] as const;
