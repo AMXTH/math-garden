@@ -35,3 +35,11 @@ test('prereqs: soft lock logic', () => {
   const d = emptyData(); d.lessons.x = { stepIndex: 0, completed: true, correct: 0, total: 0 };
   expect(prereqsMet(b, d, lookup)).toBe(true);
 });
+
+import CourseScreen from './CourseScreen';
+test('soft lock allows entry', () => {
+  render(<MemoryRouter initialEntries={['/course/fractions-2']}><Routes><Route path="/course/:courseId" element={<CourseScreen />} /><Route path="/lesson/:id" element={<p>lesson page</p>} /></Routes></MemoryRouter>);
+  expect(screen.getByText(/builds on/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Start anyway' }));
+  expect(screen.getByText('lesson page')).toBeInTheDocument();
+});

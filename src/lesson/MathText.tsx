@@ -1,21 +1,25 @@
 import katex from 'katex';
 import { Fragment, type ReactNode } from 'react';
 
-function inline(text: string, key: string): ReactNode[] {
+const DOLLAR = '\u0007';
+const restore = (s: string) => s.split(DOLLAR).join('$');
+
+function inline(raw: string, key: string): ReactNode[] {
+  const text = raw.replace(/\\\$/g, DOLLAR);
   const out: ReactNode[] = [];
   const re = /\$([^$]+)\$|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
   let last = 0, m: RegExpExecArray | null, i = 0;
   while ((m = re.exec(text))) {
-    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m.index > last) out.push(restore(text.slice(last, m.index)));
     const k = `${key}-${i++}`;
     if (m[1] !== undefined) {
-      const html = katex.renderToString(m[1], { throwOnError: false, output: 'html' });
+      const html = katex.renderToString(m[1].split(DOLLAR).join('\\$'), { throwOnError: false, output: 'html' });
       out.push(<span key={k} className="math" dangerouslySetInnerHTML={{ __html: html }} />);
     } else if (m[2] !== undefined) out.push(<strong key={k}>{inline(m[2], k)}</strong>);
     else out.push(<em key={k}>{inline(m[3], k)}</em>);
     last = re.lastIndex;
   }
-  if (last < text.length) out.push(text.slice(last));
+  if (last < text.length) out.push(restore(text.slice(last)));
   return out;
 }
 
