@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { LessonPlayer } from './LessonPlayer';
 import type { Lesson } from '../content/types';
 
@@ -48,4 +48,22 @@ test('misconception feedback, double submit, hints, completion', () => {
 test('starts at saved step', () => {
   render(<LessonPlayer lesson={lesson} startAt={1} onStepComplete={() => {}} onFinish={() => {}} onExit={() => {}} />);
   expect(screen.getByText('how many pieces you have')).toBeInTheDocument();
+});
+
+test('a late tutor reply never shows up on a later step', async () => {
+  let resolve!: (s: string) => void;
+  const tutor = vi.fn(() => new Promise<string>((r) => { resolve = r; }));
+  const q1 = lesson.steps[0];
+  const two: Lesson = { ...lesson, steps: [q1, { ...(q1 as object), id: 'q2' } as Lesson['steps'][number]] };
+  render(<LessonPlayer lesson={two} onStepComplete={() => {}} onFinish={() => {}} onExit={() => {}} tutor={tutor} />);
+  type('5/6');
+  fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Why?' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Story' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+  type('1/9');
+  fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+  expect(screen.getByRole('button', { name: 'Story' })).toBeInTheDocument();
+  await act(async () => { resolve('STALE EXPLANATION'); });
+  expect(screen.queryByText('STALE EXPLANATION')).toBeNull();
 });

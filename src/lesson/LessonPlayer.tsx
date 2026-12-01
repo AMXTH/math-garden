@@ -35,10 +35,12 @@ export function LessonPlayer({ lesson, startAt = 0, onStepComplete, onFinish, on
   const [showWhy, setShowWhy] = useState(false);
   const [tutorState, setTutorState] = useState<{ loading?: boolean; text?: string; error?: string }>({});
   const grading = useRef(false);
+  /** Bumped on every step change and request, so late tutor replies for an old step are dropped. */
+  const tutorTicket = useRef(0);
   const praise = useMemo(() => PRAISE[(idx * 7 + lesson.id.length) % PRAISE.length], [idx, lesson.id]);
 
   const reset = (i: number) => {
-    setResponse(initialResponse(i)); setPhase('answering'); setAttempts(0); setHints(0); setMisId(undefined); setShowWhy(false); setTutorState({});
+    setResponse(initialResponse(i)); setPhase('answering'); setAttempts(0); setHints(0); setMisId(undefined); setShowWhy(false); setTutorState({}); tutorTicket.current++;
     grading.current = false;
   };
   const advance = (result: StepResult) => {
@@ -76,9 +78,14 @@ export function LessonPlayer({ lesson, startAt = 0, onStepComplete, onFinish, on
   const mis = q?.misconceptions?.find((m) => m.id === misId);
   const ask = async (style: 'visual' | 'story' | 'plain') => {
     if (!tutor || !q) return;
+    const ticket = ++tutorTicket.current;
     setTutorState({ loading: true });
-    try { setTutorState({ text: await tutor(q, response, style) }); }
-    catch (e) { setTutorState({ error: (e as Error).message }); }
+    try {
+      const text = await tutor(q, response, style);
+      if (ticket === tutorTicket.current) setTutorState({ text });
+    } catch (e) {
+      if (ticket === tutorTicket.current) setTutorState({ error: (e as Error).message });
+    }
   };
   const tutorBox = tutor && q && (phase === 'wrong' || phase === 'revealed' || (phase === 'correct' && showWhy)) && (
     <div className="tutor">
