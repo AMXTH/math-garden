@@ -6,6 +6,9 @@ const WidgetGallery = lazy(() => import('./dev/WidgetGallery'));
 const ArtGallery = lazy(() => import('./dev/ArtGallery'));
 import LessonScreen from './screens/LessonScreen';
 import CourseScreen from './screens/CourseScreen';
+import MapScreen from './screens/MapScreen';
+import Today from './screens/Today';
+import More from './screens/More';
 
 function Placeholder({ title }: { title: string }) {
   return <main className="screen"><h1 className="screen-title">{title}</h1></main>;
@@ -13,14 +16,14 @@ function Placeholder({ title }: { title: string }) {
 
 export function AppRoutes() {
   const loc = useLocation();
-  const immersive = loc.pathname.startsWith('/lesson/') || loc.pathname.startsWith('/placement') || loc.pathname.startsWith('/review') || loc.pathname.startsWith('/puzzle/');
+  const immersive = loc.pathname.startsWith('/lesson/') || loc.pathname.startsWith('/placement') || loc.pathname.startsWith('/session') || loc.pathname.startsWith('/puzzle/');
   return (
     <div className="app">
       <Routes>
-        <Route path="/" element={<Placeholder title="Today" />} />
-        <Route path="/map" element={<Placeholder title="Map" />} />
+        <Route path="/" element={<Today />} />
+        <Route path="/map" element={<MapScreen />} />
         <Route path="/growth" element={<Placeholder title="Growth" />} />
-        <Route path="/more" element={<Placeholder title="More" />} />
+        <Route path="/more" element={<More />} />
         <Route path="/lesson/:lessonId" element={<LessonScreen />} />
         <Route path="/course/:courseId" element={<CourseScreen />} />
         <Route path="/dev/art" element={<Suspense fallback={null}><ArtGallery /></Suspense>} />

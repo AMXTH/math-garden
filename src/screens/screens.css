@@ -12,3 +12,47 @@
 .lesson-row.done .lesson-dot { background: var(--ink); color: var(--paper); }
 .lesson-row.next .lesson-dot { background: var(--signal); color: #fff; }
 .lesson-row.started .lesson-dot { background: var(--cobalt); color: #fff; }
+
+/* Map */
+.map-intro { margin: -8px 0 18px; }
+.track-list { display: flex; flex-direction: column; gap: 14px; }
+.track { background: var(--card); border-radius: var(--r-lg); box-shadow: var(--shadow); overflow: hidden; }
+.track-head { appearance: none; border: 0; background: none; width: 100%; text-align: left; display: flex; gap: 16px; align-items: center; padding: 16px; cursor: pointer; }
+.track.flip .track-head { flex-direction: row-reverse; }
+.track-orb { position: relative; width: 84px; height: 84px; flex: none; border-radius: 50%; background: color-mix(in srgb, var(--track) 22%, var(--paper-2)); display: flex; align-items: center; justify-content: center; }
+.orb-fill { width: 84px; height: 84px; border-radius: 50%; background: var(--track); transition: transform .5s ease; }
+.track-text { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.track-text h2 { font-size: 20px; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
+.track-meta { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.course-chips { list-style: none; margin: 0; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+.course-chip { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: var(--r-sm); background: var(--paper); text-decoration: none; }
+.course-chip span { display: flex; flex-direction: column; }
+.course-chip.soon { opacity: .6; }
+
+/* Today */
+.today { display: flex; flex-direction: column; gap: 16px; }
+.today .screen-title { margin-bottom: 4px; }
+.hero-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: var(--r-lg); background: color-mix(in srgb, var(--track) 55%, var(--card)); color: #141414; text-decoration: none; min-height: 290px; overflow: hidden; }
+.hero-card .eyebrow { color: rgba(20,20,20,.65); }
+.hero-art { display: flex; justify-content: center; padding: 6px 0 4px; }
+.hero-art .art svg { max-width: 200px; }
+.hero-title { font-family: var(--font-display); font-size: 28px; line-height: 1.08; font-weight: 500; }
+.hero-foot { display: flex; align-items: flex-end; gap: 12px; justify-content: space-between; margin-top: auto; }
+.hero-go { flex: none; background: #141414; color: #F4EFE6; border-radius: 999px; padding: 12px 20px; font-weight: 800; }
+.session-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.session-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; padding: 14px 6px; background: var(--card); border-radius: var(--r-md); box-shadow: var(--shadow); text-decoration: none; }
+.orb { display: block; border-radius: 50%; margin-bottom: 6px; }
+.small-orb { width: 22px; height: 22px; background: var(--butter); margin-top: 14px; }
+.mid-orb { width: 34px; height: 34px; background: var(--cobalt); margin-top: 2px; }
+.big-orb { width: 36px; height: 36px; background: var(--signal); box-shadow: 0 0 0 6px var(--signal-soft); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat-card { background: var(--card); border-radius: var(--r-md); padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; text-decoration: none; }
+.stat-num { font-size: 44px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.week-dots { display: flex; gap: 4px; justify-content: space-between; }
+.wd { width: 20px; height: 20px; border-radius: 50%; background: var(--paper-2); font-size: 10px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; color: var(--muted); }
+.wd.on { background: var(--signal); color: #fff; }
+.wd.today { box-shadow: 0 0 0 2px var(--ink); }
+.week { justify-content: space-between; }
+.nudge-card { display: flex; gap: 14px; align-items: center; text-decoration: none; }
+.nudge-card .art { flex: none; width: 84px; }
+.nudge-card > span { display: flex; flex-direction: column; gap: 2px; }
