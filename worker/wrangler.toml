@@ -1,0 +1,18 @@
+name = "math-garden-ai-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Fill these in (see docs/SETUP.md). They are not secrets.
+FIREBASE_PROJECT_ID = "your-firebase-project-id"
+ALLOWED_UID = "your-firebase-user-uid"
+ALLOWED_ORIGIN = "https://your-firebase-project-id.web.app"
+DAILY_LIMIT = "100"
+
+# Create with: npx wrangler kv namespace create USAGE   (then paste the id below)
+[[kv_namespaces]]
+binding = "USAGE"
+id = "replace-with-kv-namespace-id"
+
+# The API key is a secret, never stored here:  npx wrangler secret put ANTHROPIC_API_KEY

@@ -29,6 +29,8 @@ export function MathText({ text, className }: { text: string; className?: string
   return (
     <div className={`rich ${className ?? ''}`.trim()}>
       {paras.map((p, pi) => {
+        const solo = /^\s*\$([^$]+)\$\s*$/.exec(p);
+        if (solo) return <div key={pi} className="math-display" dangerouslySetInnerHTML={{ __html: katex.renderToString(solo[1], { throwOnError: false, displayMode: true }) }} />;
         const lines = p.split('\n');
         if (lines.every((l) => /^\s*- /.test(l))) {
           return <ul key={pi}>{lines.map((l, li) => <li key={li}>{inline(l.replace(/^\s*- /, ''), `${pi}-${li}`)}</li>)}</ul>;

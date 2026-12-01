@@ -99,3 +99,9 @@
 .stage.next .stage-orb { background: var(--signal); color: #fff; }
 .stage.done .stage-orb { background: var(--ink); color: var(--paper); }
 .stage.done { opacity: .7; }
+.settings { display: flex; flex-direction: column; gap: 14px; }
+.section-title { font-size: 17px; font-weight: 800; }
+.center { text-align: center; }
+.row.wrap { flex-wrap: wrap; }
+a.pill-btn { text-decoration: none; color: var(--ink); display: inline-block; }
+.practice-row { display: flex; flex-direction: column; gap: 8px; }

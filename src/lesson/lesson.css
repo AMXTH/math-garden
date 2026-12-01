@@ -80,3 +80,9 @@
 @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
 .math .katex { font-size: 1.18em; }
 .bar-actions .btn { white-space: nowrap; }
+.tutor { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.tutor .row { flex-wrap: wrap; }
+.tutor-text { background: var(--card); border-radius: var(--r-sm); padding: 12px 14px; font-size: 16px; border-left: 4px solid var(--cobalt); }
+.pill-btn { appearance: none; border: 1.5px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; cursor: pointer; color: var(--ink); }
+.pill-btn:disabled { opacity: .5; }
+.math-display { margin: 6px 0 12px; overflow-x: auto; overflow-y: hidden; } .math-display .katex-display { margin: 0; text-align: left; } .math-display .katex { font-size: 1.5em; }

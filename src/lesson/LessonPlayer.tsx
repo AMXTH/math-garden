@@ -14,8 +14,10 @@ type Phase = 'answering' | 'wrong' | 'correct' | 'revealed';
 
 const PRAISE = ['Nice.', 'Exactly.', 'Yes!', 'That’s it.', 'Spot on.', 'Got it.'];
 
-export function LessonPlayer({ lesson, startAt = 0, onStepComplete, onFinish, onExit, finishLabel = 'Finish', badge, doneTitle, doneText }: {
-  lesson: Lesson; startAt?: number; finishLabel?: string; badge?: (idx: number, total: number) => string; doneTitle?: string; doneText?: string;
+export type Tutor = (step: QuestionStep, response: unknown, style: 'visual' | 'story' | 'plain') => Promise<string>;
+
+export function LessonPlayer({ lesson, startAt = 0, onStepComplete, onFinish, onExit, finishLabel = 'Finish', badge, doneTitle, doneText, tutor }: {
+  lesson: Lesson; startAt?: number; finishLabel?: string; badge?: (idx: number, total: number) => string; doneTitle?: string; doneText?: string; tutor?: Tutor;
   onStepComplete: (stepId: string, result: StepResult, nextIndex: number) => void;
   onFinish: () => void; onExit: () => void;
 }) {
@@ -31,11 +33,12 @@ export function LessonPlayer({ lesson, startAt = 0, onStepComplete, onFinish, on
   const [hints, setHints] = useState(0);
   const [misId, setMisId] = useState<string | undefined>();
   const [showWhy, setShowWhy] = useState(false);
+  const [tutorState, setTutorState] = useState<{ loading?: boolean; text?: string; error?: string }>({});
   const grading = useRef(false);
   const praise = useMemo(() => PRAISE[(idx * 7 + lesson.id.length) % PRAISE.length], [idx, lesson.id]);
 
   const reset = (i: number) => {
-    setResponse(initialResponse(i)); setPhase('answering'); setAttempts(0); setHints(0); setMisId(undefined); setShowWhy(false);
+    setResponse(initialResponse(i)); setPhase('answering'); setAttempts(0); setHints(0); setMisId(undefined); setShowWhy(false); setTutorState({});
     grading.current = false;
   };
   const advance = (result: StepResult) => {
@@ -71,6 +74,25 @@ export function LessonPlayer({ lesson, startAt = 0, onStepComplete, onFinish, on
   };
   const tryAgain = () => { grading.current = false; setPhase('answering'); setMisId(undefined); };
   const mis = q?.misconceptions?.find((m) => m.id === misId);
+  const ask = async (style: 'visual' | 'story' | 'plain') => {
+    if (!tutor || !q) return;
+    setTutorState({ loading: true });
+    try { setTutorState({ text: await tutor(q, response, style) }); }
+    catch (e) { setTutorState({ error: (e as Error).message }); }
+  };
+  const tutorBox = tutor && q && (phase === 'wrong' || phase === 'revealed' || (phase === 'correct' && showWhy)) && (
+    <div className="tutor">
+      <span className="small muted">Explain it differently:</span>
+      <span className="row">
+        <button type="button" className="pill-btn" disabled={tutorState.loading} onClick={() => ask('visual')}>Picture</button>
+        <button type="button" className="pill-btn" disabled={tutorState.loading} onClick={() => ask('story')}>Story</button>
+        <button type="button" className="pill-btn" disabled={tutorState.loading} onClick={() => ask('plain')}>Plain words</button>
+      </span>
+      {tutorState.loading && <p className="small muted">Thinking…</p>}
+      {tutorState.error && <p className="small muted">{tutorState.error}</p>}
+      {tutorState.text && <div className="tutor-text"><MathText text={tutorState.text} /></div>}
+    </div>
+  );
 
   return (
     <div className="lesson">
@@ -125,6 +147,7 @@ export function LessonPlayer({ lesson, startAt = 0, onStepComplete, onFinish, on
             {q.explanationWidget && <LocalWidget config={q.explanationWidget} />}
           </div>
         )}
+        {tutorBox}
         <div className="bar-actions">
           {q && phase === 'answering' && <Button variant="primary" block disabled={!hasResponse} onClick={check}>Check</Button>}
           {q && phase === 'wrong' && (

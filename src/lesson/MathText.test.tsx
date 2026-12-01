@@ -17,3 +17,7 @@ test('math inside bold still renders', () => {
   expect(container.querySelectorAll('strong .katex')).toHaveLength(1);
   expect(container.textContent).toContain('$5');
 });
+test('a paragraph that is only math renders in display mode', () => {
+  const { container } = render(<MathText text={'Solve:\n\n$3x + 5 = 20$'} />);
+  expect(container.querySelector('.math-display .katex-display')).not.toBeNull();
+});

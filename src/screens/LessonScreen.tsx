@@ -4,6 +4,8 @@ import { LessonPlayer } from '../lesson/LessonPlayer';
 import { progressStore, useProgress } from '../store/progress';
 import { todayISO } from '../review/scheduler';
 import { courseMastery } from '../content/progressMath';
+import { aiConfigured } from '../config';
+import { askTutor } from '../ai/client';
 
 export default function LessonScreen() {
   const { lessonId = '' } = useParams();
@@ -18,6 +20,7 @@ export default function LessonScreen() {
       key={lesson.id}
       lesson={lesson}
       startAt={startAt}
+      tutor={aiConfigured() ? askTutor : undefined}
       onExit={() => nav(course ? `/course/${course.id}` : '/')}
       onStepComplete={(stepId, result, next) => {
         const st = progressStore.getState();

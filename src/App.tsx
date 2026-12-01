@@ -14,6 +14,8 @@ import Placement from './screens/Placement';
 import SessionScreen from './screens/SessionScreen';
 import Dictionary from './screens/Dictionary';
 import Puzzles, { PuzzleScreen } from './screens/Puzzles';
+import Settings from './screens/Settings';
+import Practice from './screens/Practice';
 
 function Placeholder({ title }: { title: string }) {
   return <main className="screen"><h1 className="screen-title">{title}</h1></main>;
@@ -21,7 +23,7 @@ function Placeholder({ title }: { title: string }) {
 
 export function AppRoutes() {
   const loc = useLocation();
-  const immersive = loc.pathname.startsWith('/lesson/') || loc.pathname.startsWith('/placement') || loc.pathname.startsWith('/session') || loc.pathname.startsWith('/puzzle/');
+  const immersive = loc.pathname.startsWith('/lesson/') || loc.pathname.startsWith('/placement') || loc.pathname.startsWith('/session') || loc.pathname.startsWith('/puzzle/') || loc.pathname.startsWith('/practice/');
   return (
     <div className="app">
       <Routes>
@@ -33,6 +35,8 @@ export function AppRoutes() {
         <Route path="/dictionary" element={<Dictionary />} />
         <Route path="/puzzles" element={<Puzzles />} />
         <Route path="/puzzle/:id" element={<PuzzleScreen />} />
+        <Route path="/settings" element={<Settings />} />
+        <Route path="/practice/:templateId" element={<Practice />} />
         <Route path="/more" element={<More />} />
         <Route path="/lesson/:lessonId" element={<LessonScreen />} />
         <Route path="/course/:courseId" element={<CourseScreen />} />

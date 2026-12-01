@@ -5,6 +5,7 @@ import { courseMastery, nextLessonIn, prereqsMet } from '../content/progressMath
 import { Button } from '../ui/components/Button';
 import { Ring } from '../ui/components/Ring';
 import { Art } from '../ui/art';
+import { templatesFor } from '../ai/practice';
 import './screens.css';
 
 export default function CourseScreen() {
@@ -59,6 +60,16 @@ export default function CourseScreen() {
               );
             })}
           </ol>
+          {(() => {
+            const concepts = new Set(course.lessonIds.flatMap((id) => getLesson(id)!.steps.flatMap((st) => (st.kind === 'question' ? [st.conceptId] : []))));
+            const ts = [...new Map([...concepts].flatMap((c) => templatesFor(c)).map((t) => [t.id, t])).values()];
+            return ts.length > 0 && (
+              <section className="practice-row" aria-label="Extra practice">
+                <p className="eyebrow">Extra practice · fresh problems every time</p>
+                <div className="row wrap">{ts.map((t) => <Link key={t.id} to={`/practice/${t.id}`} className="pill-btn">{t.title}</Link>)}</div>
+              </section>
+            );
+          })()}
           {next && <Button variant="signal" block onClick={() => nav(`/lesson/${next}`)}>{unmet.length ? 'Start anyway' : data.lessons[next]?.stepIndex ? 'Continue' : mastery >= 1 ? 'Review a lesson' : 'Start'}</Button>}
         </>
       )}
