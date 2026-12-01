@@ -1,0 +1,25 @@
+.widget { background: var(--card); border-radius: var(--r-md); padding: 14px; box-shadow: var(--shadow); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.widget svg { display: block; width: 100%; height: auto; overflow: visible; }
+.widget-controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 12px; }
+.stepper { display: inline-flex; align-items: center; gap: 8px; background: var(--paper-2); border-radius: 999px; padding: 4px; }
+.stepper .label { min-width: 54px; text-align: center; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.stepper button { appearance: none; border: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--card); font-size: 20px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); }
+.stepper button:disabled { opacity: .35; }
+.chip-btn { appearance: none; border: 0; border-radius: 999px; padding: 10px 16px; font-weight: 700; font-size: 15px; background: var(--ink); color: var(--paper); cursor: pointer; min-height: 44px; }
+.chip-btn.alt { background: var(--paper-2); color: var(--ink); }
+.chip-btn:disabled { opacity: .35; }
+.widget-readout { text-align: center; font-weight: 700; font-size: 22px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.widget-readout .katex { font-size: 1.1em; }
+.seg { cursor: pointer; transition: fill .15s ease; }
+.seg:focus { outline: none; }
+.seg:focus-visible { stroke: var(--cobalt); stroke-width: 4; }
+.dr-grid { display: grid; gap: 3px; }
+.dr-cell { appearance: none; border: 0; aspect-ratio: 1; border-radius: 8px; font-weight: 800; font-size: 15px; background: var(--paper-2); color: var(--ink); cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; transition: background .2s ease, color .2s ease; font-variant-numeric: tabular-nums; }
+.dr-head { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: var(--muted); aspect-ratio: 1; }
+.fm-history { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.fm-history td, .fm-history th { padding: 6px; text-align: center; border-bottom: 1px solid var(--line); }
+.chain { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; min-height: 60px; }
+.chain .arrow { color: var(--muted); font-weight: 400; }
+.chain .sum { font-size: 15px; color: var(--muted); font-weight: 600; width: 100%; text-align: center; }
+.chain .final { background: var(--signal); color: var(--signal-ink); border-radius: 50%; width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center; }
+.num-input { font: inherit; font-size: 20px; font-weight: 700; text-align: center; width: 140px; padding: 10px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }

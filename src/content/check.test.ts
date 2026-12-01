@@ -1,7 +1,7 @@
 import { checkAnswer } from './check';
 import type { QuestionStep } from './types';
 
-const base = { kind: 'question', id: 'q', prompt: '', hints: ['h'], explanation: 'e', conceptId: 'c' } as const;
+const base = { kind: 'question' as const, id: 'q', prompt: '', hints: ['h'], explanation: 'e', conceptId: 'c' };
 const half3: QuestionStep = {
   ...base, input: 'fraction', answer: { kind: 'fraction', value: [5, 6], allowEquivalent: true },
   misconceptions: [{ id: 'add-tops-bottoms', match: (r) => String(r).replace(/\s/g, '') === '2/5', feedback: 'pieces differ' }],
