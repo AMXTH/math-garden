@@ -36,30 +36,45 @@ Then **Actions → Test & deploy → Run workflow**. When it goes green, your ap
 
 Always use this installed app (or that exact address). Progress is stored per web address, and sync keeps a copy in your Firebase project.
 
-## 4. (Optional) The AI tutor — about 15 minutes
+## 4. The Worker: AI tutor, notes discussion, and notes → GitHub (about 20 minutes)
 
-The tutor re-explains a step as a picture, a story, or plain words, and dresses up practice problems as word problems. Answers are always computed by the app itself; the AI only explains or re-words, and any wording that changes a number is thrown away.
+One small Cloudflare Worker powers three things:
+- the **AI tutor** (explanations as a picture, a story, or plain words);
+- **"Discuss with Claude"** on your notes;
+- **filing notes to GitHub** as issues, so the builder picks them up each session.
 
-You need an Anthropic API key (**console.anthropic.com → API Keys**). **Set a monthly spend limit** there (Settings → Limits) — e.g. \$5. At the daily cap of 100 requests, typical use costs a few cents a day.
+It holds two secrets (your Anthropic key and a GitHub token) so neither ever ships inside the app. It only answers requests signed in as **your** Google account, accepts only the app's own request types, and stops after `DAILY_LIMIT` AI requests per day.
 
-The key lives in a small Cloudflare Worker (free) so it never ships inside the app:
+**You need**
+1. **An Anthropic API key**: console.anthropic.com → API Keys. **Set a monthly spend limit** too (Settings → Limits, e.g. $5–10).
+2. **A GitHub token**, limited to filing issues:
+   - Go to github.com → Settings → Developer settings → Fine-grained tokens → **Generate new token**.
+   - Repository access: **Only select repositories → math-garden**.
+   - Permissions: **Issues: Read and write**. Nothing else.
+3. **Your Firebase user id**: Firebase console → Security → Authentication → Users → copy the *User UID* of your account (sign in to the app once first).
+4. **A free Cloudflare account**: dash.cloudflare.com.
 
-1. Create a free account at **dash.cloudflare.com**.
-2. Find your Firebase **user id**: Firebase console → Authentication → Users → copy the *User UID* of your account (sign in to the app once first).
-3. On any computer with Node 18+ (or Cloudflare's online editor), from the `worker/` folder:
-   ```bash
-   npm install
-   npx wrangler login
-   npx wrangler kv namespace create USAGE
-   ```
-   Paste the printed id into `worker/wrangler.toml`, and fill in `FIREBASE_PROJECT_ID`, `ALLOWED_UID`, `ALLOWED_ORIGIN` (`https://<projectId>.web.app`).
-   ```bash
-   npx wrangler secret put ANTHROPIC_API_KEY
-   npx wrangler deploy
-   ```
-4. Copy the Worker URL it prints. In GitHub → **Settings → Secrets and variables → Actions → Variables** tab, add a variable `VITE_AI_PROXY_URL` with that URL, and re-run the **Test & deploy** workflow.
+**Deploy it** (from the `worker/` folder, on any computer with Node 18+):
+```bash
+npm install
+npx wrangler login
+npx wrangler kv namespace create USAGE
+```
+- Paste the printed id into `worker/wrangler.toml`.
+- Set `ALLOWED_UID` to your user id. (The project id, app address and repo are already filled in.)
 
-The Worker only answers requests carrying a valid sign-in token for **your** account, accepts only the app's two request types, and stops after `DAILY_LIMIT` requests per day.
+```bash
+npx wrangler secret put ANTHROPIC_API_KEY
+npx wrangler secret put GITHUB_TOKEN
+npx wrangler deploy
+```
+
+**Connect the app.**
+1. Copy the Worker URL that the deploy prints.
+2. In GitHub → **Settings → Secrets and variables → Actions → Variables**, add `VITE_AI_PROXY_URL` with that URL.
+3. Re-run **Test & deploy**.
+
+Notes you wrote earlier file themselves to GitHub the next time you open the app.
 
 ## Backups
 
