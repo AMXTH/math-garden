@@ -58,3 +58,13 @@ test('digital-root intro uses no modular jargon', () => {
     expect(JSON.stringify(l.steps)).not.toMatch(/\bmod(ulo|ular)?\b|≡|congruen/i);
   }
 });
+
+import { hasArt } from '../ui/art';
+test('every referenced illustration exists', () => {
+  const ids = new Set<string>();
+  for (const l of lessons) {
+    if (l.art) ids.add(l.art);
+    for (const s of l.steps) if ('art' in s && s.art) ids.add(s.art);
+  }
+  for (const id of ids) expect(hasArt(id), `art ${id}`).toBe(true);
+});

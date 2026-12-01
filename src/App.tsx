@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react';
 import { TabBar } from './ui/components/TabBar';
 
 const WidgetGallery = lazy(() => import('./dev/WidgetGallery'));
+const ArtGallery = lazy(() => import('./dev/ArtGallery'));
 import LessonScreen from './screens/LessonScreen';
 import CourseScreen from './screens/CourseScreen';
 
@@ -22,6 +23,7 @@ export function AppRoutes() {
         <Route path="/more" element={<Placeholder title="More" />} />
         <Route path="/lesson/:lessonId" element={<LessonScreen />} />
         <Route path="/course/:courseId" element={<CourseScreen />} />
+        <Route path="/dev/art" element={<Suspense fallback={null}><ArtGallery /></Suspense>} />
         <Route path="/dev/widgets" element={<Suspense fallback={null}><WidgetGallery /></Suspense>} />
         <Route path="*" element={<Placeholder title="Not found" />} />
       </Routes>
